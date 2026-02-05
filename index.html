@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Will You Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pink: #ffd5e5;
+        --hot-pink: #ff6fae;
+        --red: #e63946;
+        --deep-red: #b21f2d;
+        --white: #fff9fb;
+        --shadow: rgba(182, 28, 63, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, sans-serif;
+        color: #3b0a1a;
+        background:
+          radial-gradient(1200px 600px at 10% 10%, #fff0f6 0%, transparent 60%),
+          radial-gradient(900px 500px at 90% 20%, #ffe3ef 0%, transparent 55%),
+          linear-gradient(135deg, var(--white), var(--pink));
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(920px, 92vw);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 28px;
+        box-shadow: 0 24px 60px var(--shadow);
+        padding: 40px 32px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .glow {
+        position: absolute;
+        inset: -40% auto auto -30%;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(255, 111, 174, 0.4), transparent 70%);
+        filter: blur(10px);
+        pointer-events: none;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        gap: 22px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+        color: var(--deep-red);
+      }
+
+      .subtitle {
+        font-size: clamp(1rem, 2.2vw, 1.35rem);
+        margin: 0;
+        color: #7a2233;
+      }
+
+      .heart {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto;
+        position: relative;
+        transform: rotate(-45deg);
+        background: linear-gradient(135deg, var(--hot-pink), var(--red));
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(255, 111, 174, 0.4);
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        position: absolute;
+        background: inherit;
+      }
+
+      .heart::before {
+        top: -45px;
+        left: 0;
+      }
+
+      .heart::after {
+        left: 45px;
+        top: 0;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1) rotate(-45deg);
+        }
+        50% {
+          transform: scale(1.08) rotate(-45deg);
+        }
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 14px 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #ff8ac0;
+        outline-offset: 4px;
+      }
+
+      .yes-btn {
+        background: linear-gradient(135deg, var(--hot-pink), var(--red));
+        color: white;
+        box-shadow: 0 12px 24px rgba(230, 57, 70, 0.35);
+      }
+
+      .yes-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 18px 30px rgba(230, 57, 70, 0.4);
+      }
+
+      .no-btn {
+        background: white;
+        color: var(--deep-red);
+        box-shadow: 0 10px 20px rgba(178, 31, 45, 0.18);
+        position: relative;
+      }
+
+      .message {
+        display: none;
+        font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+        color: #5b0f1f;
+        background: #fff1f7;
+        border: 2px dashed #ff8ac0;
+        border-radius: 20px;
+        padding: 18px 22px;
+      }
+
+      .roses {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      .rose {
+        position: absolute;
+        top: -10%;
+        width: 24px;
+        height: 24px;
+        background: radial-gradient(circle at 30% 30%, #ffb3d9, #e63946 70%);
+        border-radius: 50% 50% 50% 10%;
+        transform: rotate(45deg);
+        opacity: 0.9;
+        animation: fall linear forwards;
+      }
+
+      .rose::after {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffedf5, transparent 60%);
+      }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-10vh) rotate(0deg);
+        }
+        to {
+          transform: translateY(120vh) rotate(360deg);
+        }
+      }
+
+      .hint {
+        font-size: 0.9rem;
+        color: #7c2a3a;
+      }
+
+      @media (max-width: 640px) {
+        .card {
+          padding: 32px 22px;
+        }
+
+        .buttons {
+          flex-direction: column;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" aria-live="polite">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="content">
+        <div class="heart" aria-hidden="true"></div>
+        <h1>Hello Durgesh, will you be my Valentine?</h1>
+        <p class="subtitle">
+          Roses are red, violets are blue, my heart is happiest when it’s you.
+        </p>
+        <div class="buttons">
+          <button class="yes-btn" id="yesBtn">Yes</button>
+          <button class="no-btn" id="noBtn" aria-label="No (playful)">
+            No
+          </button>
+        </div>
+        <div class="message" id="message">
+          Hi Durgesh, I know you'd say YES my love, See you today at your place after your office !! Love you &lt;3
+        </div>
+        <p class="hint" id="hint">
+          Try catching the “No” if you can.
+        </p>
+      </div>
+    </div>
+
+    <div class="roses" id="roses" aria-hidden="true"></div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const message = document.getElementById("message");
+      const roses = document.getElementById("roses");
+      const hint = document.getElementById("hint");
+
+      const moveNoButton = () => {
+        const card = document.querySelector(".card");
+        const cardRect = card.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+        const padding = 20;
+
+        const maxX = cardRect.width - btnRect.width - padding * 2;
+        const maxY = cardRect.height - btnRect.height - padding * 2;
+
+        const randomX = Math.max(padding, Math.random() * maxX + padding);
+        const randomY = Math.max(padding, Math.random() * maxY + padding);
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+      };
+
+      const preventNoClick = (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      };
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("touchstart", (event) => {
+        preventNoClick(event);
+        moveNoButton();
+      });
+      noBtn.addEventListener("click", preventNoClick);
+
+      const createRoses = () => {
+        roses.innerHTML = "";
+        const roseCount = 36;
+
+        for (let i = 0; i < roseCount; i += 1) {
+          const rose = document.createElement("span");
+          rose.className = "rose";
+          const left = Math.random() * 100;
+          const duration = 6 + Math.random() * 5;
+          const delay = Math.random() * 0.6;
+          const size = 16 + Math.random() * 16;
+
+          rose.style.left = `${left}%`;
+          rose.style.animationDuration = `${duration}s`;
+          rose.style.animationDelay = `${delay}s`;
+          rose.style.width = `${size}px`;
+          rose.style.height = `${size}px`;
+          roses.appendChild(rose);
+        }
+      };
+
+      yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        hint.textContent = "Perfect choice.";
+        createRoses();
+      });
+    </script>
+  </body>
+</html>
